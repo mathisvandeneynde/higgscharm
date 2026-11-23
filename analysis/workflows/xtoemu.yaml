@@ -1,6 +1,10 @@
 # =============================================================================
 # X-> tau tau -> e mu : Signal Region + Control Regions
 # Run 3 CMS analysis 
+# Copy of xtoemu.yaml WITHOUT the data-driven fake-lepton (QCD) estimate:
+# identical selections, corrections and histograms, but no same-sign (AR), DR or
+# bias regions, no fake categories and no fake_factor weight.
+# Keep the shared parts in sync with xtoemu.yaml.
 # =============================================================================
 datasets:
     data:
@@ -36,27 +40,6 @@ object_selection:
       - np.abs(events.Electron.dz) < 0.2
       - working_points.electron_id(events, 'wp80noiso')
       - events.Electron.pfRelIso03_all < 0.15
-  muons_antiiso:
-    field: events.Muon
-    cuts:
-      - events.Muon.pt > 10
-      - np.abs(events.Muon.eta) < 2.4
-      - np.abs(events.Muon.dxy) < 0.045
-      - np.abs(events.Muon.dz) < 0.2
-      - working_points.muon_id(events, 'tight')
-      - events.Muon.pfRelIso04_all > 0.2
-      - events.Muon.pfRelIso04_all < 0.5
-  # anti-isolated electron, for the bias regions of the fake estimate
-  electrons_antiiso:
-    field: events.Electron
-    cuts:
-      - events.Electron.pt > 10
-      - np.abs(events.Electron.eta) < 2.4
-      - np.abs(events.Electron.dxy) < 0.045
-      - np.abs(events.Electron.dz) < 0.2
-      - working_points.electron_id(events, 'wp80noiso')
-      - events.Electron.pfRelIso03_all > 0.15
-      - events.Electron.pfRelIso03_all < 0.5
   electrons_loose:
     field: events.Electron
     cuts:
@@ -94,116 +77,11 @@ object_selection:
       - working_points.jets_btagging(events, "medium", year)
       - delta_r_higher(events.Jet, objects['muons'], 0.4)
       - delta_r_higher(events.Jet, objects['electrons'], 0.4)
-  # DR-jets: identical to jets/b-jets but with the anti-isolated muon requirement added to the delta-R cuts
-  jets_dr:
-    field: events.Jet
-    cuts:
-      - events.Jet.pt > 30
-      - np.abs(events.Jet.eta) < 4.7
-      - working_points.jet_id(events, year, 'tightlepveto')
-      - working_points.jet_pileup_id(events, year, 'tight')
-      - delta_r_higher(events.Jet, objects['muons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons'], 0.4)
-      - delta_r_higher(events.Jet, objects['muons_antiiso'], 0.4)
-  bjets_dr:
-    field: events.Jet
-    cuts:
-      - events.Jet.pt > 30
-      - np.abs(events.Jet.eta) < 2.5
-      - working_points.jet_id(events, year, 'tightlepveto')
-      - working_points.jet_pileup_id(events, year, 'tight')
-      - working_points.jets_btagging(events, "medium", year)
-      - delta_r_higher(events.Jet, objects['muons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons'], 0.4)
-      - delta_r_higher(events.Jet, objects['muons_antiiso'], 0.4)
-  # B_iso jets: identical to jets/bjets, plus cleaning against the anti-isolated electron
-  jets_bi:
-    field: events.Jet
-    cuts:
-      - events.Jet.pt > 30
-      - np.abs(events.Jet.eta) < 4.7
-      - working_points.jet_id(events, year, 'tightlepveto')
-      - working_points.jet_pileup_id(events, year, 'tight')
-      - delta_r_higher(events.Jet, objects['muons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons_antiiso'], 0.4)
-  bjets_bi:
-    field: events.Jet
-    cuts:
-      - events.Jet.pt > 30
-      - np.abs(events.Jet.eta) < 2.5
-      - working_points.jet_id(events, year, 'tightlepveto')
-      - working_points.jet_pileup_id(events, year, 'tight')
-      - working_points.jets_btagging(events, "medium", year)
-      - delta_r_higher(events.Jet, objects['muons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons_antiiso'], 0.4)
-  # B_anti jets: plus cleaning against both anti-isolated leptons
-  jets_ba:
-    field: events.Jet
-    cuts:
-      - events.Jet.pt > 30
-      - np.abs(events.Jet.eta) < 4.7
-      - working_points.jet_id(events, year, 'tightlepveto')
-      - working_points.jet_pileup_id(events, year, 'tight')
-      - delta_r_higher(events.Jet, objects['muons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons'], 0.4)
-      - delta_r_higher(events.Jet, objects['muons_antiiso'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons_antiiso'], 0.4)
-  bjets_ba:
-    field: events.Jet
-    cuts:
-      - events.Jet.pt > 30
-      - np.abs(events.Jet.eta) < 2.5
-      - working_points.jet_id(events, year, 'tightlepveto')
-      - working_points.jet_pileup_id(events, year, 'tight')
-      - working_points.jets_btagging(events, "medium", year)
-      - delta_r_higher(events.Jet, objects['muons'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons'], 0.4)
-      - delta_r_higher(events.Jet, objects['muons_antiiso'], 0.4)
-      - delta_r_higher(events.Jet, objects['electrons_antiiso'], 0.4)
   dileptons:
     field: select_dileptons
     cuts:
       - objects['dileptons'].l1.delta_r(objects['dileptons'].l2) > 0.3
       - objects['dileptons'].l1.charge * objects['dileptons'].l2.charge < 0
-  dileptons_ss:
-    field: select_dileptons
-    cuts:
-      - objects['dileptons_ss'].l1.delta_r(objects['dileptons_ss'].l2) > 0.3
-      - objects['dileptons_ss'].l1.charge * objects['dileptons_ss'].l2.charge > 0
-  dileptons_ai:
-    field: select_dileptons_antiiso
-    cuts:
-      - objects['dileptons_ai'].l1.delta_r(objects['dileptons_ai'].l2) > 0.3
-      - objects['dileptons_ai'].l1.charge * objects['dileptons_ai'].l2.charge < 0
-  dileptons_ai_ss:
-    field: select_dileptons_antiiso
-    cuts:
-      - objects['dileptons_ai_ss'].l1.delta_r(objects['dileptons_ai_ss'].l2) > 0.3
-      - objects['dileptons_ai_ss'].l1.charge * objects['dileptons_ai_ss'].l2.charge > 0
-  # B_iso pairs: anti-isolated electron + isolated muon
-  dileptons_bi:
-    field: select_dileptons_antiiso_e
-    cuts:
-      - objects['dileptons_bi'].l1.delta_r(objects['dileptons_bi'].l2) > 0.3
-      - objects['dileptons_bi'].l1.charge * objects['dileptons_bi'].l2.charge < 0
-  dileptons_bi_ss:
-    field: select_dileptons_antiiso_e
-    cuts:
-      - objects['dileptons_bi_ss'].l1.delta_r(objects['dileptons_bi_ss'].l2) > 0.3
-      - objects['dileptons_bi_ss'].l1.charge * objects['dileptons_bi_ss'].l2.charge > 0
-  # B_anti pairs: anti-isolated electron + anti-isolated muon
-  dileptons_ba:
-    field: select_dileptons_antiiso_emu
-    cuts:
-      - objects['dileptons_ba'].l1.delta_r(objects['dileptons_ba'].l2) > 0.3
-      - objects['dileptons_ba'].l1.charge * objects['dileptons_ba'].l2.charge < 0
-  dileptons_ba_ss:
-    field: select_dileptons_antiiso_emu
-    cuts:
-      - objects['dileptons_ba_ss'].l1.delta_r(objects['dileptons_ba_ss'].l2) > 0.3
-      - objects['dileptons_ba_ss'].l1.charge * objects['dileptons_ba_ss'].l2.charge > 0
   met:
     field: events.MET
 
@@ -217,10 +95,8 @@ event_selection:
     lumimask: get_lumi_mask(events, year)
     atleast_one_goodvertex: events.PV.npvsGood > 0
     one_dilepton: ak.num(objects['dileptons'], axis=1) == 1
-    one_dilepton_ss: ak.num(objects['dileptons_ss'], axis=1) == 1
     met_filters: get_metfilters_mask(events, year)
     emu_pair: ak.any(((np.abs(objects['dileptons'].l1.pdgId) == 11) & (np.abs(objects['dileptons'].l2.pdgId) == 13)) | ((np.abs(objects  ['dileptons'].l1.pdgId) == 13) & (np.abs(objects['dileptons'].l2.pdgId) == 11)), axis=1)
-    emu_pair_ss: ak.any(((np.abs(objects['dileptons_ss'].l1.pdgId) == 11) & (np.abs(objects['dileptons_ss'].l2.pdgId) == 13)) | ((np.abs(objects  ['dileptons_ss'].l1.pdgId) == 13) & (np.abs(objects['dileptons_ss'].l2.pdgId) == 11)), axis=1)
     trigger_leg_pt: >-
       ak.any(
         (
@@ -234,28 +110,10 @@ event_selection:
           & (ak.where(np.abs(objects['dileptons'].l1.pdgId) == 11, objects['dileptons'].l1.pt, objects['dileptons'].l2.pt) > 16)
         ),
         axis=1)
-    trigger_leg_pt_ss: >-
-      ak.any(
-        (
-          (events.HLT.Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ | events.HLT.Mu12_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ)
-          & (ak.where(np.abs(objects['dileptons_ss'].l1.pdgId) == 11, objects['dileptons_ss'].l1.pt, objects['dileptons_ss'].l2.pt) > 25)
-          & (ak.where(np.abs(objects['dileptons_ss'].l1.pdgId) == 13, objects['dileptons_ss'].l1.pt, objects['dileptons_ss'].l2.pt) > 16)
-        )
-        | (
-          (events.HLT.Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL | events.HLT.Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL_DZ)
-          & (ak.where(np.abs(objects['dileptons_ss'].l1.pdgId) == 13, objects['dileptons_ss'].l1.pt, objects['dileptons_ss'].l2.pt) > 25)
-          & (ak.where(np.abs(objects['dileptons_ss'].l1.pdgId) == 11, objects['dileptons_ss'].l1.pt, objects['dileptons_ss'].l2.pt) > 16)
-        ),
-        axis=1)
-
     # ------ veto on extra leptons ------
     # no loose lepton besides the two leptons of the selected pair:
     # the same criterion in every region, independent of the isolation of the selected leptons
     extra_lepton_veto: no_extra_loose_lepton(objects, 'dileptons')
-    extra_lepton_veto_ss: no_extra_loose_lepton(objects, 'dileptons_ss')
-    extra_lepton_veto_ai_os: no_extra_loose_lepton(objects, 'dileptons_ai')
-    extra_lepton_veto_ai_ss: no_extra_loose_lepton(objects, 'dileptons_ai_ss')
-
     # ------ DY-splitsing in ZTT/ZLL via generator-matching ------
     # only for samples with ZLL or ZTT in the name 
     gen_split: gen_split_mask(events, objects, dataset)
@@ -267,80 +125,12 @@ event_selection:
     # ------ transverse mass selections ------
     # for OS and SS
     transverse_mass_low: ak.all(np.sqrt(2.0 * objects['dileptons'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons'].delta_phi(objects['met'])))) < 60, axis=1)
-    transverse_mass_low_ss: ak.all(np.sqrt(2.0 * objects['dileptons_ss'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons_ss'].delta_phi(objects['met'])))) < 60, axis=1)
-
     # ------ dzeta selection ------
     # for OS and SS
     dzeta: compute_dzeta(objects['dileptons'], objects['met']) > -30
-    dzeta_ss: compute_dzeta(objects['dileptons_ss'], objects['met']) > -30
-
     # ------ dilepton-mass selections (for DY-ll and Diboson CRs) ------
     # High m(ll): suppresses DY (signal + ll mis-id), enriches diboson (WW)
     mll_high: ak.all(objects['dileptons'].p4.mass > 100.0, axis=1)
-
-    # ------ no os pair ------
-    no_os_pair: ak.num(objects['dileptons'], axis=1) == 0
-
-    # ------ fake-lepton estimate: determination region (anti-isolated muon) ------
-    no_nominal_pair: (ak.num(objects['dileptons'], axis=1) == 0) & (ak.num(objects['dileptons_ss'], axis=1) == 0)
-    bjets_veto_dr: ak.num(objects['bjets_dr']) == 0
-    pair_ai_os: >-
-      (ak.num(objects['dileptons_ai'], axis=1) == 1)
-      & ak.any(((np.abs(objects['dileptons_ai'].l1.pdgId) == 11) & (np.abs(objects['dileptons_ai'].l2.pdgId) == 13)) | ((np.abs(objects['dileptons_ai'].l1.pdgId) == 13) & (np.abs(objects['dileptons_ai'].l2.pdgId) == 11)), axis=1)
-      & ak.any(
-        (
-          (events.HLT.Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ | events.HLT.Mu12_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ)
-          & (ak.where(np.abs(objects['dileptons_ai'].l1.pdgId) == 11, objects['dileptons_ai'].l1.pt, objects['dileptons_ai'].l2.pt) > 25)
-          & (ak.where(np.abs(objects['dileptons_ai'].l1.pdgId) == 13, objects['dileptons_ai'].l1.pt, objects['dileptons_ai'].l2.pt) > 16)
-        )
-        | (
-          (events.HLT.Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL | events.HLT.Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL_DZ)
-          & (ak.where(np.abs(objects['dileptons_ai'].l1.pdgId) == 13, objects['dileptons_ai'].l1.pt, objects['dileptons_ai'].l2.pt) > 25)
-          & (ak.where(np.abs(objects['dileptons_ai'].l1.pdgId) == 11, objects['dileptons_ai'].l1.pt, objects['dileptons_ai'].l2.pt) > 16)
-        ),
-        axis=1)
-    pair_ai_ss: >-
-      (ak.num(objects['dileptons_ai_ss'], axis=1) == 1)
-      & ak.any(((np.abs(objects['dileptons_ai_ss'].l1.pdgId) == 11) & (np.abs(objects['dileptons_ai_ss'].l2.pdgId) == 13)) | ((np.abs(objects['dileptons_ai_ss'].l1.pdgId) == 13) & (np.abs(objects['dileptons_ai_ss'].l2.pdgId) == 11)), axis=1)
-      & ak.any(
-        (
-          (events.HLT.Mu8_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ | events.HLT.Mu12_TrkIsoVVL_Ele23_CaloIdL_TrackIdL_IsoVL_DZ)
-          & (ak.where(np.abs(objects['dileptons_ai_ss'].l1.pdgId) == 11, objects['dileptons_ai_ss'].l1.pt, objects['dileptons_ai_ss'].l2.pt) > 25)
-          & (ak.where(np.abs(objects['dileptons_ai_ss'].l1.pdgId) == 13, objects['dileptons_ai_ss'].l1.pt, objects['dileptons_ai_ss'].l2.pt) > 16)
-        )
-        | (
-          (events.HLT.Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL | events.HLT.Mu23_TrkIsoVVL_Ele12_CaloIdL_TrackIdL_IsoVL_DZ)
-          & (ak.where(np.abs(objects['dileptons_ai_ss'].l1.pdgId) == 13, objects['dileptons_ai_ss'].l1.pt, objects['dileptons_ai_ss'].l2.pt) > 25)
-          & (ak.where(np.abs(objects['dileptons_ai_ss'].l1.pdgId) == 11, objects['dileptons_ai_ss'].l1.pt, objects['dileptons_ai_ss'].l2.pt) > 16)
-        ),
-        axis=1)
-    mt_ai_os: ak.all(np.sqrt(2.0 * objects['dileptons_ai'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons_ai'].delta_phi(objects['met'])))) < 60, axis=1)
-    mt_ai_ss: ak.all(np.sqrt(2.0 * objects['dileptons_ai_ss'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons_ai_ss'].delta_phi(objects['met'])))) < 60, axis=1)
-    dzeta_ai_os: compute_dzeta(objects['dileptons_ai'], objects['met']) > -30
-    dzeta_ai_ss: compute_dzeta(objects['dileptons_ai_ss'], objects['met']) > -30
-
-    # ------ fake-lepton estimate: bias regions (anti-isolated electron) ------
-    # priority SR/AR > DR > B_iso > B_anti: each region excludes events with a pair of a higher one
-    no_dr_pair: (ak.num(objects['dileptons_ai'], axis=1) == 0) & (ak.num(objects['dileptons_ai_ss'], axis=1) == 0)
-    no_bi_pair: (ak.num(objects['dileptons_bi'], axis=1) == 0) & (ak.num(objects['dileptons_bi_ss'], axis=1) == 0)
-    extra_lepton_veto_bi_os: no_extra_loose_lepton(objects, 'dileptons_bi')
-    pair_bi_os: emu_pair_mask(events, objects, 'dileptons_bi')
-    mt_bi_os: ak.all(np.sqrt(2.0 * objects['dileptons_bi'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons_bi'].delta_phi(objects['met'])))) < 60, axis=1)
-    dzeta_bi_os: compute_dzeta(objects['dileptons_bi'], objects['met']) > -30
-    extra_lepton_veto_bi_ss: no_extra_loose_lepton(objects, 'dileptons_bi_ss')
-    pair_bi_ss: emu_pair_mask(events, objects, 'dileptons_bi_ss')
-    mt_bi_ss: ak.all(np.sqrt(2.0 * objects['dileptons_bi_ss'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons_bi_ss'].delta_phi(objects['met'])))) < 60, axis=1)
-    dzeta_bi_ss: compute_dzeta(objects['dileptons_bi_ss'], objects['met']) > -30
-    extra_lepton_veto_ba_os: no_extra_loose_lepton(objects, 'dileptons_ba')
-    pair_ba_os: emu_pair_mask(events, objects, 'dileptons_ba')
-    mt_ba_os: ak.all(np.sqrt(2.0 * objects['dileptons_ba'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons_ba'].delta_phi(objects['met'])))) < 60, axis=1)
-    dzeta_ba_os: compute_dzeta(objects['dileptons_ba'], objects['met']) > -30
-    extra_lepton_veto_ba_ss: no_extra_loose_lepton(objects, 'dileptons_ba_ss')
-    pair_ba_ss: emu_pair_mask(events, objects, 'dileptons_ba_ss')
-    mt_ba_ss: ak.all(np.sqrt(2.0 * objects['dileptons_ba_ss'].pt * objects['met'].pt * (ak.ones_like(objects['met'].pt) - np.cos(objects['dileptons_ba_ss'].delta_phi(objects['met'])))) < 60, axis=1)
-    dzeta_ba_ss: compute_dzeta(objects['dileptons_ba_ss'], objects['met']) > -30
-    bjets_veto_bi: ak.num(objects['bjets_bi']) == 0
-    bjets_veto_ba: ak.num(objects['bjets_ba']) == 0
 
   categories:
     # =====================================================================
@@ -390,23 +180,6 @@ event_selection:
       - dzeta
       - gen_split
     # =====================================================================
-    # SR with same-sign leptons
-    # =====================================================================
-    emu_ss:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      #- met_filters
-      - extra_lepton_veto_ss
-      - no_os_pair
-      - emu_pair_ss
-      - trigger_leg_pt_ss
-      - one_dilepton_ss
-      - bjets_veto
-      - transverse_mass_low_ss
-      - dzeta_ss
-      - gen_split
-    # =====================================================================
     # ttbar CONTROL REGION
     #   Inversion of bjets_veto -> bjets_tag (>=1 medium-tagged b-jet)
     # =====================================================================
@@ -446,119 +219,6 @@ event_selection:
       - transverse_mass_low
       - mll_high
       - gen_split
-    # =====================================================================
-    # FAKE-LEPTON DETERMINATION REGIONS (anti-isolated muon, 0.2 < I < 0.5)
-    # =====================================================================
-    emu_dr_os:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      #- met_filters
-      - extra_lepton_veto_ai_os
-      - no_nominal_pair
-      - pair_ai_os
-      - bjets_veto_dr
-      - mt_ai_os
-      - dzeta_ai_os
-      - gen_split
-    emu_dr_ss:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      #- met_filters
-      - extra_lepton_veto_ai_ss
-      - no_nominal_pair
-      - pair_ai_ss
-      - bjets_veto_dr
-      - mt_ai_ss
-      - dzeta_ai_ss
-      - gen_split
-    # =====================================================================
-    # FAKE ESTIMATE: WEIGHTED CATEGORIES
-    #   same selection as the source region; every event gets the fake-factor
-    #   weight (data +w, MC -w), see corrections.event_weights.fake_factor
-    #   emu_qcd    = AR    -> QCD prediction in emu
-    #   emu_dr_qcd = DR-SS -> validation in emu_dr_os
-    # =====================================================================
-    emu_qcd:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      - extra_lepton_veto_ss
-      - no_os_pair
-      - emu_pair_ss
-      - trigger_leg_pt_ss
-      - one_dilepton_ss
-      - bjets_veto
-      - transverse_mass_low_ss
-      - dzeta_ss
-      - gen_split
-    emu_dr_qcd:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      - extra_lepton_veto_ai_ss
-      - no_nominal_pair
-      - pair_ai_ss
-      - bjets_veto_dr
-      - mt_ai_ss
-      - dzeta_ai_ss
-      - gen_split
-    # =====================================================================
-    # FAKE ESTIMATE: BIAS REGIONS (anti-isolated electron)
-    #   B_iso: anti-iso e + iso mu; B_anti: anti-iso e + anti-iso mu
-    # =====================================================================
-    emu_bi_os:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      - extra_lepton_veto_bi_os
-      - no_nominal_pair
-      - no_dr_pair
-      - pair_bi_os
-      - bjets_veto_bi
-      - mt_bi_os
-      - dzeta_bi_os
-      - gen_split
-    emu_bi_ss:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      - extra_lepton_veto_bi_ss
-      - no_nominal_pair
-      - no_dr_pair
-      - pair_bi_ss
-      - bjets_veto_bi
-      - mt_bi_ss
-      - dzeta_bi_ss
-      - gen_split
-    emu_ba_os:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      - extra_lepton_veto_ba_os
-      - no_nominal_pair
-      - no_dr_pair
-      - no_bi_pair
-      - pair_ba_os
-      - bjets_veto_ba
-      - mt_ba_os
-      - dzeta_ba_os
-      - gen_split
-    emu_ba_ss:
-      - trigger
-      - lumimask
-      - atleast_one_goodvertex
-      - extra_lepton_veto_ba_ss
-      - no_nominal_pair
-      - no_dr_pair
-      - no_bi_pair
-      - pair_ba_ss
-      - bjets_veto_ba
-      - mt_ba_ss
-      - dzeta_ba_ss
-      - gen_split
-
 corrections:
   object:
     - jet
@@ -581,13 +241,6 @@ corrections:
       - id: tight
       - iso: tight
       - trigger: false
-    # data-driven fake-lepton estimate: category -> bias correction b
-    #   'measured': b from analysis/data/fake_factors/<year>_fake_factors.json
-    #   a number  : fixed b (e.g. 1.0 = no bias correction)
-    fake_factor:
-      - emu_qcd: measured
-      - emu_dr_qcd: 1.0   # DR-SS -> DR-OS: no isolation extrapolation, so no bias correction
-
 histogram_config:
   add_syst_axis: true
   add_weight: true
@@ -820,18 +473,6 @@ histogram_config:
       stop: 3.14159
       label: "$\\phi(e)$"
       expression: "ak.where(abs(objects[pair_key(category)].l1.pdgId) == 11, objects[pair_key(category)].l1.phi, objects[pair_key(category)].l2.phi)"
-    fake_dr:
-      type: Variable
-      edges: [0.3, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 6.0]
-      label: $\Delta R(e,\mu)$
-      expression: "objects[pair_key(category)].l1.delta_r(objects[pair_key(category)].l2)"
-    fake_njet:
-      type: Integer
-      start: 0
-      stop: 3
-      label: $N_\mathrm{jet}$ (2 = $\geq$2)
-      expression: "ak.broadcast_arrays(np.minimum(ak.num(objects[jets_key(category)]), 2), objects[pair_key(category)].pt)[0]"
-
   layout:
     vertex:
       - npvs
@@ -896,15 +537,3 @@ histogram_config:
       - electron_phi
     muon_phi:
       - muon_phi
-    fake_mvis:
-      - dilepton_mass
-      - fake_dr
-      - fake_njet
-    fake_ept:
-      - electron_pt
-      - fake_dr
-      - fake_njet
-    fake_mupt:
-      - muon_pt
-      - fake_dr
-      - fake_njet
