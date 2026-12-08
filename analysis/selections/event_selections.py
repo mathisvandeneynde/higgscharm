@@ -94,7 +94,7 @@ def get_metfilters_mask(events, year):
         )
 
         # Require the jet to be nearly opposite to PuppiMET
-        dphi = events.PuppiMET.deltaphi(jets)
+        dphi = np.abs(events.PuppiMET.delta_phi(jets))
         bad_jets = bad_jets & (dphi > 2.9)
 
         # Reject affected events with PuppiMET > 100 GeV
