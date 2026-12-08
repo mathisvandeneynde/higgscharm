@@ -2,9 +2,6 @@
 # X-> tau tau -> e mu : Signal Region + Control Regions
 # Run 3 CMS analysis 
 # Copy of xtoemu.yaml WITHOUT the data-driven fake-lepton (QCD) estimate:
-# identical selections, corrections and histograms, but no same-sign (AR), DR or
-# bias regions, no fake categories and no fake_factor weight.
-# Keep the shared parts in sync with xtoemu.yaml.
 # =============================================================================
 datasets:
     data:
