@@ -351,7 +351,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto
       - emu_pair
       - trigger_leg_pt
@@ -367,7 +367,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto
       - emu_pair
       - trigger_leg_pt
@@ -382,7 +382,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto
       - emu_pair
       - trigger_leg_pt
@@ -397,7 +397,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto_ss
       - no_os_pair
       - emu_pair_ss
@@ -415,7 +415,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto
       - emu_pair
       - trigger_leg_pt
@@ -438,7 +438,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto
       - emu_pair
       - trigger_leg_pt
@@ -454,7 +454,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto_ai_os
       - no_nominal_pair
       - pair_ai_os
@@ -466,7 +466,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
-      #- met_filters
+      - met_filters
       - extra_lepton_veto_ai_ss
       - no_nominal_pair
       - pair_ai_ss
@@ -485,6 +485,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
+      - met_filters
       - extra_lepton_veto_ss
       - no_os_pair
       - emu_pair_ss
@@ -498,6 +499,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
+      - met_filters
       - extra_lepton_veto_ai_ss
       - no_nominal_pair
       - pair_ai_ss
@@ -513,6 +515,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
+      - met_filters
       - extra_lepton_veto_bi_os
       - no_nominal_pair
       - no_dr_pair
@@ -525,6 +528,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
+      - met_filters
       - extra_lepton_veto_bi_ss
       - no_nominal_pair
       - no_dr_pair
@@ -537,6 +541,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
+      - met_filters
       - extra_lepton_veto_ba_os
       - no_nominal_pair
       - no_dr_pair
@@ -550,6 +555,7 @@ event_selection:
       - trigger
       - lumimask
       - atleast_one_goodvertex
+      - met_filters
       - extra_lepton_veto_ba_ss
       - no_nominal_pair
       - no_dr_pair
@@ -563,17 +569,19 @@ event_selection:
 corrections:
   object:
     - jet
-    #- jetveto
+    - jetveto
     - muon
     - electron
-  object_shifts: true
+    - met
+  object_shifts: false
   event_weights:
     genWeight: true
     pileupWeight: true
     partonshowerWeight: true
     lhepdfWeight: true
-    lhescaleWeight: false
+    lhescaleWeight: true
     nnlopsWeight: false
+    topPtWeight: true
     electron:
       - id: wp80noiso
       - reco: true
