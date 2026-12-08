@@ -99,7 +99,7 @@ if __name__ == "__main__":
             output_location=output_location,
         ),
         executor=processor.futures_executor,
-        executor_args={"schema": NanoAODSchema, "workers": 4},
+        executor_args={"schema": NanoAODSchema, "workers": 4, "xrootdtimeout": 300},
     )
     savepath = f"{args.output_path}/{args.dataset}"
     if args.output_format in ["coffea", "parquet"]:
