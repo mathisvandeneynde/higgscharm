@@ -52,6 +52,7 @@ class BaseProcessor(processor.ProcessorABC):
         self.workflow = workflow
         self.output_format = output_format
         self.output_location = output_location
+        self.run = "2" if year.startswith("201") else "3"
 
         config_builder = WorkflowConfigBuilder(workflow)
         self.workflow_config = config_builder.build_workflow_config()
@@ -81,10 +82,18 @@ class BaseProcessor(processor.ProcessorABC):
 
     def process(self, events):
         self.is_mc = hasattr(events, "genWeight")
+
+        # sum of gen weights for normalization: computed BEFORE the jet veto,
+        # since the normalization must use all generated events
+        self.sumw = ak.sum(events.genWeight) if self.is_mc else len(events)
+
+        # apply object corrections, jet veto and prepare systematic variations
         vetoed_events, shifts = object_corrector_manager(
             events=events,
             year=self.year,
-            corrections_config=self.workflow_config.corrections_config,
+            run=self.run,
+            dataset=events.metadata["dataset"],
+            workflow_config=self.workflow_config,
         )
         return processor.accumulate(
             self.process_shift(update(vetoed_events, collections), shift)
@@ -100,9 +109,8 @@ class BaseProcessor(processor.ProcessorABC):
         output = {}
         output["metadata"] = {}
         if shift is None:
-            # add sum of genweights (before selection) to metadata
-            sumw = ak.sum(events.genWeight) if self.is_mc else len(events)
-            output["metadata"].update({"sumw": sumw})
+            # add sum of genweights (before jet veto and selection) to metadata
+            output["metadata"].update({"sumw": self.sumw})
 
         if not self.is_mc:
             events["Jet", "hadronFlavour"] = ak.zeros_like(events.Jet.pt)
