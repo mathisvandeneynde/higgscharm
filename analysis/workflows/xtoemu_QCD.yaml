@@ -579,7 +579,7 @@ corrections:
     pileupWeight: true
     partonshowerWeight: true
     lhepdfWeight: true
-    lhescaleWeight: true
+    lhescaleWeight: false
     nnlopsWeight: false
     topPtWeight: true
     electron:
