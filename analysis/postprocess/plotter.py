@@ -165,30 +165,31 @@ class CoffeaPlotter:
 
                 # save variations histograms
                 if key == "mc":
+                    nominal_h = self.get_histogram(variable=variable, category=category,
+                                                   variation="nominal", histogram=aux_histogram)
+                    var_cats = list(aux_histogram.axes["variation"])
                     for variation in get_variations_keys(self.processed_histograms):
-                        var_cats = [v for v in aux_histogram.axes["variation"]]
-                        if not f"{variation}Up" in var_cats:
-                            continue
-                        up, down = self.get_variations(
-                            variable=variable,
-                            category=category,
-                            variation=variation,
-                            histogram=aux_histogram,
-                        )
+                        up = down = None
+                        if f"{variation}Up" in var_cats:
+                            up, down = self.get_variations(variable=variable, category=category,
+                                                     variation=variation, histogram=aux_histogram)
+                            if up.values().sum() == 0 and down.values().sum() == 0 and nominal_h.values().sum() != 0:
+                                up = down = None
+                        if up is None:
+                            up, down = nominal_h.copy(), nominal_h.copy()
                         if f"{variation}Up" in histogram_info[key]["variations"]:
                             histogram_info[key]["variations"][f"{variation}Up"] += up
                             histogram_info[key]["variations"][f"{variation}Down"] += down
                         else:
                             histogram_info[key]["variations"][f"{variation}Up"] = up
                             histogram_info[key]["variations"][f"{variation}Down"] = down
-
         return histogram_info
 
     def plot_uncert_band(self, histogram_info, ax):
         # initialize up/down errors with statisticall error
         mcstat_err2 = self.nominal_variances
-        err2_up = mcstat_err2
-        err2_down = mcstat_err2
+        err2_up = mcstat_err2.copy()
+        err2_down = mcstat_err2.copy()
 
         for variation in get_variations_keys(self.processed_histograms):
             # a variation that no MC process has for this histogram adds no uncertainty
