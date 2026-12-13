@@ -24,6 +24,9 @@ def add_fake_factor_weights(events, year, category, bias_setting, weights_contai
 
     bias_setting: 'measured' -> b from the correction file; a number -> fixed b (e.g. 1.0)
     """
+    if year not in correction_files["fake_factors"]:
+        return
+
     cset = correctionlib.CorrectionSet.from_file(correction_files["fake_factors"][year])
 
     # the selected pair (exactly one per event in these categories) and the region's jets
