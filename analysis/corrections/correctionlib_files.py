@@ -180,5 +180,7 @@ correction_files = {
     "fake_factors": {
         "2022preEE": f"{Path.cwd()}/analysis/data/fake_factors/2022preEE_fake_factors.json",
         "2022postEE": f"{Path.cwd()}/analysis/data/fake_factors/2022postEE_fake_factors.json",
+        "2023preBPix": f"{Path.cwd()}/analysis/data/fake_factors/2023preBPix_fake_factors.json",
+        "2023postBPix": f"{Path.cwd()}/analysis/data/fake_factors/2023postBPix_fake_factors.json",
     },
 }
