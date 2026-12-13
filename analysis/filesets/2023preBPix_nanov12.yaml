@@ -350,3 +350,84 @@ ZHto2Zto4L:
   process: H(125) 
   key: higgs
   xsec: 0.000775
+DYJetsToLL_50_ZTT:
+  era: mc
+  query: DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14-v1/NANOAODSIM
+  process: ZTT
+  key: dy_nlo_split
+  xsec: 6688.0
+DYJetsToLL_50_ZLL:
+  era: mc
+  query: DYto2L-2Jets_MLL-50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14-v1/NANOAODSIM
+  process: ZLL
+  key: dy_nlo_split
+  xsec: 6688.0
+DYJetsToLL_10to50_ZTT:
+  era: mc
+  query: DYto2L-2Jets_MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14_ext1-v3/NANOAODSIM
+  process: ZTT
+  key: dy_nlo_split
+  xsec: 20950.0
+DYJetsToLL_10to50_ZLL:
+  era: mc
+  query: DYto2L-2Jets_MLL-10to50_TuneCP5_13p6TeV_amcatnloFXFX-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14_ext1-v3/NANOAODSIM
+  process: ZLL
+  key: dy_nlo_split
+  xsec: 20950.0
+# ---------------------------------------------------------------
+# xtoemu: H -> tautau, H -> WW -> 2l2nu, ttH (zelfde generatoren en xsec als 2022)
+# ---------------------------------------------------------------
+GluGluHto2Tau_preBPix:
+  era: mc
+  query: GluGluHto2Tau_M-125_TuneCP5_13p6TeV_powhegMiNNLO-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v4/NANOAODSIM
+  process: ggH
+  key: htt_ggH
+  xsec: 3.276    # 52.23 x 0.06272
+VBFHto2Tau_preBPix:
+  era: mc
+  query: VBFHTo2TauUncorrelatedDecay_M-125_TuneCP5_13p6TeV_powheg-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14-v2/NANOAODSIM
+  process: VBF
+  key: htt_VBF
+  xsec: 0.2559   # 4.078 x 0.06272
+WplusHTo2Tau_preBPix:
+  era: mc
+  query: WplusHTo2TauUncorrelatedDecay_M-125_TuneCP5_13p6TeV_powheg-minnlo-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14-v2/NANOAODSIM
+  process: WH
+  key: htt_WH
+  xsec: 0.05576  # 0.889 x 0.06272, W inclusief
+WminusHTo2Tau_preBPix:
+  era: mc
+  query: WminusHTo2TauUncorrelatedDecay_M-125_TuneCP5_13p6TeV_powheg-minnlo-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14-v2/NANOAODSIM
+  process: WH
+  key: htt_WH
+  xsec: 0.03561  # 0.568 x 0.06272, W inclusief
+ZHTo2Tau_preBPix:
+  era: mc
+  query: ZHto2TauUncorrelatedDecay_M-125_CP5_13p6TeV_powheg-minnlo-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v5/NANOAODSIM
+  process: ZH
+  key: htt_ZH
+  xsec: 0.0507   # qq->ZH 0.808 x 0.06272
+BBHto2Tau_preBPix:
+  era: mc
+  query: BBHto2Tau_M-125_TuneCP5_13p6TeV_powheg-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v2/NANOAODSIM
+  process: bbH
+  key: htt_bbH
+  xsec: 0.03305  # 0.5269 x 0.06272
+GluGluHto2Wto2L2Nu_preBPix:
+  era: mc
+  query: GluGluHto2Wto2L2Nu_M-125_TuneCP5_13p6TeV_powheg-jhugen752-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v2/NANOAODSIM
+  process: ggH_hww
+  key: hww
+  xsec: 1.193    # 52.23 x 0.2152 x 0.10615
+VBFHto2Wto2L2Nu_preBPix:
+  era: mc
+  query: VBFHto2Wto2L2Nu_M-125_TuneCP5_13p6TeV_powheg-jhugen752-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v15-v2/NANOAODSIM
+  process: VBF_hww
+  key: hww
+  xsec: 0.09316  # 4.078 x 0.2152 x 0.10615
+TTHtoNon2B_preBPix:
+  era: mc
+  query: TTHtoNon2B_M-125_TuneCP5_13p6TeV_powheg-pythia8/Run3Summer23NanoAODv12-130X_mcRun3_2023_realistic_v14-v2/NANOAODSIM
+  process: ttH
+  key: tth
+  xsec: 0.2393   # 0.5711 x (1 - 0.5809)

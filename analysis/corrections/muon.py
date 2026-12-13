@@ -159,7 +159,9 @@ class MuonWeights:
 
         # get muons pT and abseta (replace None values with some 'in-limit' value)
         muon_pt = ak.fill_none(in_muons.pt, 15.0)
-        muon_eta = np.abs(ak.fill_none(in_muons.eta, 0.0))
+        muon_eta = ak.fill_none(in_muons.eta, 0.0)
+        if self.nano_version == "9":
+            muon_eta = np.abs(muon_eta)
 
         sfs = self.cset[id_corrections[id_wp]].evaluate(muon_eta, muon_pt, syst)
         weights = unflat_sf(
